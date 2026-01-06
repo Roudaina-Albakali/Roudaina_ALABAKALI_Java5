@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.5.5</version>
+    <relativePath/>
+  </parent>
+
+  <!-- ici je garde le même groupId que pour l'autre microservice -->
+  <groupId>com.example</groupId>
+
+  <!-- ici je change l'artifactId pour qu'il corresponde à mon microservice de produits -->
+  <artifactId>productservice</artifactId>
+
+  <version>0.0.1-SNAPSHOT</version>
+
+  <!-- ici je change le name pour identifier clairement mon projet dans les outils -->
+  <name>productservice</name>
+
+  <!-- ici je mets une description qui décrit vraiment ce microservice -->
+  <description>Product service - product and category management</description>
+
+  <properties>
+    <!-- ici je garde Java 21 comme pour l'autre microservice -->
+    <java.version>21</java.version>
+  </properties>
+
+  <dependencies>
+    <!-- Web / REST : ici j'utilise Spring MVC pour exposer les endpoints REST de mon service de produits -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- JPA / Hibernate : ici j'active Spring Data JPA pour mapper mes entités Product / Category à la base de données -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+
+    <!-- Driver PostgreSQL : ici j'utilise le même SGBD relationnel que pour le service de commandes -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <!-- Lombok (facultatif) : ici j'utilise Lombok pour éviter d'écrire les getters/setters/constructeurs à la main -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- ici j'ajoute DevTools pour le confort en développement (reload automatique, etc.) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-devtools</artifactId>
+      <scope>runtime</scope>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Tests : ici j'utilise le starter de test Spring Boot (JUnit + Mockito) pour mes tests unitaires et d'intégration -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- ici je garde le plugin Maven Spring Boot pour pouvoir lancer et packager mon application -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
